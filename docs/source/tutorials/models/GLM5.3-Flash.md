@@ -1120,7 +1120,7 @@ For DP>1, the launcher executes the role script without filtering.
     with `--use-replayssm`, five speculative tokens, QKV input-projection
     TP8 and output-projection TP1, keep `"kda_verify_backend": "fla"` at
     the top level of the Decode `--additional-config` to select
-    `flashinfer.glm_kda_pd_verify`. Install flashinfer-ascend with its
+    `flashinfer.glm.glm_kda_pd_verify`. Install flashinfer-ascend with its
     Ascend910B AOT package and ACLNN adapter before starting the worker.
     Use BF16 checkpoints and `VLLM_SSM_CONV_STATE_LAYOUT=SD` on both roles.
     Pure speculative batches run the fused operator after the TP8 exchange

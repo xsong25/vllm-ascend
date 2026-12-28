@@ -179,9 +179,12 @@ def test_pd_verify_requires_flashinfer_export(monkeypatch):
     profile = Mock()
     profile.supports.return_value = True
     monkeypatch.setattr(model_kda, "get_current_hardware_profile", lambda: profile)
-    extension = ModuleType("flashinfer")
-    monkeypatch.setitem(sys.modules, "flashinfer", extension)
-    with pytest.raises(RuntimeError, match=r"flashinfer\.glm_kda_pd_verify"):
+    parent = ModuleType("flashinfer")
+    parent.__path__ = []
+    monkeypatch.setitem(sys.modules, "flashinfer", parent)
+    extension = ModuleType("flashinfer.glm")
+    monkeypatch.setitem(sys.modules, "flashinfer.glm", extension)
+    with pytest.raises(RuntimeError, match=r"flashinfer\.glm\.glm_kda_pd_verify"):
         layer._resolve_pd_verify_op()
     extension.glm_kda_pd_verify = Mock()
     assert layer._resolve_pd_verify_op() is extension.glm_kda_pd_verify

@@ -598,9 +598,9 @@ class Glm5NextLinearAttention(GatedDeltaNetAttention):
         ):
             return None
         try:
-            from flashinfer import glm_kda_pd_verify
+            from flashinfer.glm import glm_kda_pd_verify
         except ImportError as exc:
-            raise RuntimeError("GLM PD Verify requires flashinfer-ascend with flashinfer.glm_kda_pd_verify") from exc
+            raise RuntimeError("GLM PD Verify requires flashinfer-ascend with flashinfer.glm.glm_kda_pd_verify") from exc
         return glm_kda_pd_verify
 
     @torch.inference_mode()
